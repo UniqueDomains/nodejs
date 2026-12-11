@@ -2406,7 +2406,7 @@
       "get": {
         "operationId": "get_name_prices",
         "summary": "Every registrar quote for one name, and the renewal-trap flag.",
-        "description": "Cheapest first year first. The quote list stays out of the free tier; the free price facts are the `price` block of `GET /names/{name}`. A name outside the catalog answers `quotes: []`.",
+        "description": "Cheapest first year first. A registrar that refuses the name is left out. The quote list stays out of the free tier; the free price facts are the `price` block of `GET /names/{name}`. A name outside the catalog answers `quotes: []`.",
         "tags": [
           "names"
         ],
@@ -7646,7 +7646,7 @@
       "get": {
         "operationId": "list_domains",
         "summary": "One-word catalog names under filters.",
-        "description": "Free: at most 20 rows in the engine's neutral order (the website's `/domains` list, or the daily shuffle under filters), one page. Keyed: pages of up to 100 in a neutral column order with `sort`, else in the engine's own order, with the estimate, Est. profit, liquidity and verdict on each row.",
+        "description": "Free: at most 20 rows in the neutral daily shuffle, one page. Keyed: pages of up to 100 in a neutral column order with `sort`, else in the engine's own order, with the estimate, Est. profit, liquidity and verdict on each row.",
         "tags": [
           "catalog"
         ],
@@ -9139,7 +9139,7 @@
       "get": {
         "operationId": "list_domain_hacks",
         "summary": "Domain hacks: names whose ending completes the word.",
-        "description": "The domain hacks list. Free: the public hacks list, at most 20 rows, one page. Keyed: pages in a neutral column order with `sort`, else in the engine's own order.",
+        "description": "The domain hacks list. Free: at most 20 rows in the neutral daily shuffle, one page. Keyed: pages in a neutral column order with `sort`, else in the engine's own order.",
         "tags": [
           "catalog"
         ],
@@ -10361,7 +10361,7 @@
                                                   "flat",
                                                   "down"
                                                 ],
-                                                "description": "12-month count against the previous 12 months, ±10 % threshold."
+                                                "description": "12-month count against the previous 12 months, ±10 % threshold. Null until both years compared fall from August 2026 on (August 2028), and for an ending with no previous year."
                                               },
                                               {
                                                 "type": "null"
@@ -10455,7 +10455,7 @@
                           "cheapestRegistrar": "porkbun",
                           "sales12m": 2312,
                           "salesMedian12mUsd": 2500,
-                          "salesTrend": "up"
+                          "salesTrend": null
                         }
                       }
                     }
@@ -10900,7 +10900,7 @@
                                         "flat",
                                         "down"
                                       ],
-                                      "description": "12-month count against the previous 12 months, ±10 % threshold."
+                                      "description": "12-month count against the previous 12 months, ±10 % threshold. Null until both years compared fall from August 2026 on (August 2028), and for an ending with no previous year."
                                     },
                                     {
                                       "type": "null"
@@ -11099,7 +11099,7 @@
                       "cheapestRegistrar": "cloudflare",
                       "sales12m": 1480,
                       "salesMedian12mUsd": 1650,
-                      "salesTrend": "flat",
+                      "salesTrend": null,
                       "salesMonthly": {
                         "from": "2025-11",
                         "counts": [
@@ -11307,8 +11307,15 @@
                           "description": "Usable sales, 365 days."
                         },
                         "salesPrev12m": {
-                          "type": "integer",
-                          "description": "The 365 days before."
+                          "oneOf": [
+                            {
+                              "type": "integer",
+                              "description": "The 365 days before. Null until both years compared fall from August 2026 on (August 2028)."
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         },
                         "salesMedian12m": {
                           "oneOf": [
@@ -11329,7 +11336,7 @@
                                 "flat",
                                 "down"
                               ],
-                              "description": "12-month count against the previous 12 months, ±10 % threshold."
+                              "description": "12-month count against the previous 12 months, ±10 % threshold. Null until both years compared fall from August 2026 on (August 2028), and for an ending with no previous year."
                             },
                             {
                               "type": "null"
@@ -11381,7 +11388,7 @@
                           "oneOf": [
                             {
                               "type": "integer",
-                              "description": "Median of the previous 12 months (USD)."
+                              "description": "Median of the previous 12 months (USD). Null until both years compared fall from August 2026 on (August 2028)."
                             },
                             {
                               "type": "null"
@@ -11497,8 +11504,15 @@
                                 "description": "Usable sales, 365 days."
                               },
                               "salesPrev12m": {
-                                "type": "integer",
-                                "description": "The 365 days before."
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "description": "The 365 days before. Null until both years compared fall from August 2026 on (August 2028)."
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
                               },
                               "salesMedian12m": {
                                 "oneOf": [
@@ -11519,7 +11533,7 @@
                                       "flat",
                                       "down"
                                     ],
-                                    "description": "12-month count against the previous 12 months, ±10 % threshold."
+                                    "description": "12-month count against the previous 12 months, ±10 % threshold. Null until both years compared fall from August 2026 on (August 2028), and for an ending with no previous year."
                                   },
                                   {
                                     "type": "null"
@@ -11571,7 +11585,7 @@
                                 "oneOf": [
                                   {
                                     "type": "integer",
-                                    "description": "Median of the previous 12 months (USD)."
+                                    "description": "Median of the previous 12 months (USD). Null until both years compared fall from August 2026 on (August 2028)."
                                   },
                                   {
                                     "type": "null"
@@ -11682,9 +11696,9 @@
                     "medianRenew": 79.98,
                     "cheapestRegistrar": "porkbun",
                     "sales12m": 2312,
-                    "salesPrev12m": 1870,
+                    "salesPrev12m": null,
                     "salesMedian12m": 2500,
-                    "salesTrend": "up",
+                    "salesTrend": null,
                     "salesMonthly": {
                       "from": "2025-11",
                       "counts": [
@@ -11704,7 +11718,7 @@
                     },
                     "sales30d": 201,
                     "salesMedian30d": 2400,
-                    "salesMedianPrev12m": 2200,
+                    "salesMedianPrev12m": null,
                     "panel": {
                       "names": 20000,
                       "available": 6120,
@@ -13418,7 +13432,7 @@
       "get": {
         "operationId": "list_registrar_prices",
         "summary": "A registrar's list prices, alphabetical by ending.",
-        "description": "Free: the day's 40 rotation endings the registrar sells, one page, as its website profile. Paid: every ending it prices, paged by ending.",
+        "description": "Free: the day's 40 endings the registrar sells, 20 of them the same every day, one page, as its website profile. Paid: every ending it prices, paged by ending.",
         "tags": [
           "registrars"
         ],
