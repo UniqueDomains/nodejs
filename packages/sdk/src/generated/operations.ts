@@ -190,7 +190,7 @@ export const OPERATIONS = {
         plan: null,
         metered: null,
         summary: "Every registrar quote for one name, and the renewal-trap flag.",
-        description: "Cheapest first year first. The quote list stays out of the free tier; the free price facts are the `price` block of `GET /names/{name}`. A name outside the catalog answers `quotes: []`.",
+        description: "Cheapest first year first. A registrar that refuses the name is left out. The quote list stays out of the free tier; the free price facts are the `price` block of `GET /names/{name}`. A name outside the catalog answers `quotes: []`.",
         parameters: [
             {
                 name: "name",
@@ -1190,7 +1190,7 @@ export const OPERATIONS = {
         plan: null,
         metered: null,
         summary: "One-word catalog names under filters.",
-        description: "Free: at most 20 rows in the engine's neutral order (the website's `/domains` list, or the daily shuffle under filters), one page. Keyed: pages of up to 100 in a neutral column order with `sort`, else in the engine's own order, with the estimate, Est. profit, liquidity and verdict on each row.",
+        description: "Free: at most 20 rows in the neutral daily shuffle, one page. Keyed: pages of up to 100 in a neutral column order with `sort`, else in the engine's own order, with the estimate, Est. profit, liquidity and verdict on each row.",
         parameters: [
             {
                 name: "ending",
@@ -1499,7 +1499,7 @@ export const OPERATIONS = {
         plan: null,
         metered: null,
         summary: "Domain hacks: names whose ending completes the word.",
-        description: "The domain hacks list. Free: the public hacks list, at most 20 rows, one page. Keyed: pages in a neutral column order with `sort`, else in the engine's own order.",
+        description: "The domain hacks list. Free: at most 20 rows in the neutral daily shuffle, one page. Keyed: pages in a neutral column order with `sort`, else in the engine's own order.",
         parameters: [
             {
                 name: "ending",
@@ -2282,7 +2282,7 @@ export const OPERATIONS = {
         plan: null,
         metered: null,
         summary: "A registrar's list prices, alphabetical by ending.",
-        description: "Free: the day's 40 rotation endings the registrar sells, one page, as its website profile. Paid: every ending it prices, paged by ending.",
+        description: "Free: the day's 40 endings the registrar sells, 20 of them the same every day, one page, as its website profile. Paid: every ending it prices, paged by ending.",
         parameters: [
             {
                 name: "registrar",

@@ -71,7 +71,7 @@ export interface paths {
         };
         /**
          * Every registrar quote for one name, and the renewal-trap flag.
-         * @description Cheapest first year first. The quote list stays out of the free tier; the free price facts are the `price` block of `GET /names/{name}`. A name outside the catalog answers `quotes: []`.
+         * @description Cheapest first year first. A registrar that refuses the name is left out. The quote list stays out of the free tier; the free price facts are the `price` block of `GET /names/{name}`. A name outside the catalog answers `quotes: []`.
          */
         get: operations["get_name_prices"];
         put?: never;
@@ -551,7 +551,7 @@ export interface paths {
         };
         /**
          * One-word catalog names under filters.
-         * @description Free: at most 20 rows in the engine's neutral order (the website's `/domains` list, or the daily shuffle under filters), one page. Keyed: pages of up to 100 in a neutral column order with `sort`, else in the engine's own order, with the estimate, Est. profit, liquidity and verdict on each row.
+         * @description Free: at most 20 rows in the neutral daily shuffle, one page. Keyed: pages of up to 100 in a neutral column order with `sort`, else in the engine's own order, with the estimate, Est. profit, liquidity and verdict on each row.
          */
         get: operations["list_domains"];
         put?: never;
@@ -631,7 +631,7 @@ export interface paths {
         };
         /**
          * Domain hacks: names whose ending completes the word.
-         * @description The domain hacks list. Free: the public hacks list, at most 20 rows, one page. Keyed: pages in a neutral column order with `sort`, else in the engine's own order.
+         * @description The domain hacks list. Free: at most 20 rows in the neutral daily shuffle, one page. Keyed: pages in a neutral column order with `sort`, else in the engine's own order.
          */
         get: operations["list_domain_hacks"];
         put?: never;
@@ -911,7 +911,7 @@ export interface paths {
         };
         /**
          * A registrar's list prices, alphabetical by ending.
-         * @description Free: the day's 40 rotation endings the registrar sells, one page, as its website profile. Paid: every ending it prices, paged by ending.
+         * @description Free: the day's 40 endings the registrar sells, 20 of them the same every day, one page, as its website profile. Paid: every ending it prices, paged by ending.
          */
         get: operations["list_registrar_prices"];
         put?: never;
@@ -5923,7 +5923,7 @@ export interface operations {
                      *               "cheapestRegistrar": "porkbun",
                      *               "sales12m": 2312,
                      *               "salesMedian12mUsd": 2500,
-                     *               "salesTrend": "up"
+                     *               "salesTrend": null
                      *             }
                      *           }
                      *         }
@@ -6117,7 +6117,7 @@ export interface operations {
                      *           "cheapestRegistrar": "cloudflare",
                      *           "sales12m": 1480,
                      *           "salesMedian12mUsd": 1650,
-                     *           "salesTrend": "flat",
+                     *           "salesTrend": null,
                      *           "salesMonthly": {
                      *             "from": "2025-11",
                      *             "counts": [
@@ -6301,9 +6301,9 @@ export interface operations {
                      *         "medianRenew": 79.98,
                      *         "cheapestRegistrar": "porkbun",
                      *         "sales12m": 2312,
-                     *         "salesPrev12m": 1870,
+                     *         "salesPrev12m": null,
                      *         "salesMedian12m": 2500,
-                     *         "salesTrend": "up",
+                     *         "salesTrend": null,
                      *         "salesMonthly": {
                      *           "from": "2025-11",
                      *           "counts": [
@@ -6323,7 +6323,7 @@ export interface operations {
                      *         },
                      *         "sales30d": 201,
                      *         "salesMedian30d": 2400,
-                     *         "salesMedianPrev12m": 2200,
+                     *         "salesMedianPrev12m": null,
                      *         "panel": {
                      *           "names": 20000,
                      *           "available": 6120,
@@ -6354,8 +6354,7 @@ export interface operations {
                             cheapestRegistrar: string | null;
                             /** @description Usable sales, 365 days. */
                             sales12m: number;
-                            /** @description The 365 days before. */
-                            salesPrev12m: number;
+                            salesPrev12m: number | null;
                             salesMedian12m: number | null;
                             salesTrend: ("up" | "flat" | "down") | null;
                             salesMonthly: {
@@ -6393,8 +6392,7 @@ export interface operations {
                                 cheapestRegistrar: string | null;
                                 /** @description Usable sales, 365 days. */
                                 sales12m: number;
-                                /** @description The 365 days before. */
-                                salesPrev12m: number;
+                                salesPrev12m: number | null;
                                 salesMedian12m: number | null;
                                 salesTrend: ("up" | "flat" | "down") | null;
                                 salesMonthly: {
